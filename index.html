@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Hub · Interactive engineering courses</title>
+<meta name="description" content="Six interactive, step-by-step engineering courses: SQL, REST APIs, FastAPI, Linux & Docker, System Design and AI Engineering.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1016'/><rect x='6' y='6' width='9' height='9' rx='2' fill='%232dd4bf'/><rect x='17' y='6' width='9' height='9' rx='2' fill='%23a78bfa'/><rect x='6' y='17' width='9' height='9' rx='2' fill='%23fbbf24'/><rect x='17' y='17' width='9' height='9' rx='2' fill='%23f87171'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme=dark]{
+  --bg:#0d1016;--panel:#141821;--panel2:#1a1f2b;--chip:#202737;--line:#283044;--line2:#323b52;
+  --text:#e8eaf0;--muted:#8a93a8;--faint:#5c6479;--acc:#2dd4bf;--acc-bg:rgba(45,212,191,.12);
+  --grid:rgba(255,255,255,.045);--shadow:0 14px 34px rgba(0,0,0,.4);
+}
+[data-theme=light]{
+  --bg:#f4f3ef;--panel:#ffffff;--panel2:#f8f7f3;--chip:#eceae3;--line:#e2dfd6;--line2:#d4d0c4;
+  --text:#1d2230;--muted:#626a7d;--faint:#9aa0ae;--acc:#0d9488;--acc-bg:rgba(13,148,136,.1);
+  --grid:rgba(0,0,0,.06);--shadow:0 12px 28px rgba(30,30,50,.13);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.top .wrap{height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk'}
+.logo{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.logo i{width:9px;height:9px;border-radius:2px}
+.icon-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;width:36px;height:34px}
+
+.hero{padding:64px 0 34px}
+.eyebrow{font:600 12px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:12px 0 16px;letter-spacing:-.02em}
+.hero h1 span{color:var(--muted)}
+.hero p{max-width:640px;color:var(--muted);font-size:17px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.stat b{font:700 22px 'Space Grotesk';display:block}
+.stat small{font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 18px}
+.bar h2{font-size:20px;margin-right:auto}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:13px}
+.filter:hover{color:var(--text)}
+.filter.on{color:var(--text);background:var(--acc-bg);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{--c:var(--acc);position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:var(--shadow)}
+.card:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.card.hide{display:none}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.glyph{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.glyph svg{width:24px;height:24px}
+.name small{display:block;font:600 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.name h3{font-size:21px;line-height:1.2}
+.card p{color:var(--muted);font-size:14px;margin:0 0 16px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font:500 11.5px 'IBM Plex Mono';background:var(--chip);color:var(--muted);border-radius:6px;padding:3px 8px}
+.foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font:500 12.5px 'IBM Plex Mono';color:var(--muted)}
+.go{color:var(--c);font-weight:600;display:flex;align-items:center;gap:6px}
+.card:hover .go .arr{transform:translateX(3px)}
+.arr{transition:transform .18s}
+.ext{position:absolute;top:18px;right:18px;font:600 10.5px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
+
+.path{margin:56px 0 10px}
+.path h2{font-size:20px;margin-bottom:6px}
+.path > p{color:var(--muted);margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-left:3px solid var(--c)}
+.step:hover{background:var(--panel2)}
+.step small{font:600 11px 'IBM Plex Mono';color:var(--c)}
+.step b{display:block;font:600 15px 'Space Grotesk';margin:2px 0}
+.step span{font-size:12.5px;color:var(--muted)}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);font-size:13px}
+@media (max-width:560px){.hero{padding-top:40px}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.arr{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo"><i style="background:#2dd4bf"></i><i style="background:#a78bfa"></i><i style="background:#fbbf24"></i><i style="background:#f87171"></i></span>Learning Hub</div>
+    <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Interactive engineering courses</div>
+    <h1>Learn backend & AI engineering<br><span>one step at a time.</span></h1>
+    <p>Six hands-on courses with animated diagrams you step through, playgrounds that run in your browser, labs, quizzes and real code. Free, no sign-up, progress saved on your device.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="bar">
+    <h2>Courses</h2>
+    <div id="filters" role="group" aria-label="Filter courses"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="path">
+    <h2>Suggested path</h2>
+    <p>Each course stands on its own, but this order builds each one on the last.</p>
+    <div class="steps" id="steps"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Built as static pages on GitHub Pages. Progress in each course is stored in your browser only.</div></footer>
+
+<script>
+const I = {
+  sql:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>',
+  rest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+  fast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>',
+  docker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg>',
+  sys:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="9" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v9M5.5 16.5V12h13v4.5"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>'
+};
+const C = [
+  {id:'sql', brand:'Joinery', title:'SQL', c:'#38bdf8', cat:'data', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-sql/', lessons:61, modules:14,
+   p:'MySQL 8 from SELECT to production: joins animated row by row, subqueries and CTEs, window functions, normalization 1NF to 5NF, indexes and EXPLAIN, transactions and locking, SQL vs NoSQL, and SQL from Python and Java.',
+   tags:['Joins','Normalization','Window functions','Hibernate','SQLAlchemy'], extra:'In-browser SQL engine'},
+  {id:'rest', brand:'Endpoint', title:'REST APIs', c:'#2dd4bf', cat:'backend', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-rest-api/', lessons:77, modules:16,
+   p:'HTTP foundations and REST design, errors, versioning, authentication and API security, caching, idempotency and rate limiting, webhooks, OpenAPI, testing, gateways, and GraphQL, gRPC and real-time.',
+   tags:['HTTP','OAuth 2.0','Caching','OpenAPI','Webhooks'], extra:'Request playground'},
+  {id:'fast', brand:'Routewise', title:'FastAPI', c:'#4ade80', cat:'backend', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-fastapi/', lessons:54, modules:12,
+   p:'Production APIs in Python: type hints, async and Pydantic v2, routing, dependency injection, SQLAlchemy and Alembic, OAuth2 and JWT, background work, WebSockets, testing, performance and deployment.',
+   tags:['Pydantic v2','Async','Dependencies','JWT','Testing'], extra:'Endpoint Lab'},
+  {id:'docker', brand:'Harbor', title:'Linux & Docker', c:'#fbbf24', cat:'infra', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-docker-linux/', lessons:46, modules:10,
+   p:'The shell and filesystem, permissions, processes, systemd, networking, SSH and scripting, then containers, Dockerfiles, volumes, Compose, and production containers with security, registries and CI/CD.',
+   tags:['Shell','systemd','Dockerfile','Compose','CI/CD'], extra:'Terminal playground'},
+  {id:'sys', brand:'Designed to Scale', title:'System Design', c:'#f87171', cat:'infra', url:'https://designed-to-scale.vercel.app/', ext:true,
+   p:'Every idea is an animated diagram you step through: load balancing, caching, sharding, consensus, queues and whole-system designs, from one server to millions of users.',
+   tags:['Load balancing','Sharding','Consensus','Queues','Scaling'], extra:'Animated diagrams'},
+  {id:'ai', brand:'Grounded', title:'AI Engineering', c:'#a78bfa', cat:'ai', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-ai-engineering/', lessons:110, modules:25,
+   p:'LLM foundations and prompting, embeddings and vector databases, RAG, agents, the LangChain ecosystem (LangGraph, LangMem, LangSmith), evaluation, production, security, fine-tuning, multimodal and voice.',
+   tags:['RAG','Agents','LangGraph','Vector DBs','Evals'], extra:'RAG & agent labs'}
+];
+const PATH = [['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top']];
+const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI']];
+
+const $ = s => document.querySelector(s);
+const own = C.filter(x => !x.ext);
+$('#stats').innerHTML = [
+  [C.length,'Courses'],
+  [own.reduce((a,x)=>a+x.lessons,0)+'+','Lessons'],
+  [own.reduce((a,x)=>a+x.modules,0)+'+','Modules'],
+  ['0','Sign-ups needed']
+].map(([b,s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+
+$('#grid').innerHTML = C.map(x => `
+  <a class="card" data-cat="${x.cat}" href="${x.url}" style="--c:${x.c}" ${x.ext ? 'target="_blank" rel="noopener"' : ''}>
+    ${x.ext ? '<span class="ext">External ↗</span>' : ''}
+    <div class="head"><div class="glyph">${I[x.id]}</div><div class="name"><small>${x.brand}</small><h3>${x.title}</h3></div></div>
+    <p>${x.p}</p>
+    <div class="tags">${x.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="foot"><span>${x.ext ? x.extra : `${x.lessons} lessons · ${x.modules} modules`}</span><span class="go">Open <span class="arr">→</span></span></div>
+  </a>`).join('');
+
+$('#filters').innerHTML = CATS.map(([k,l]) => `<button class="filter${k==='all'?' on':''}" data-k="${k}">${l}</button>`).join(' ');
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.filter'); if (!b) return;
+  document.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === b));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.k !== 'all' && c.dataset.cat !== b.dataset.k));
+});
+
+$('#steps').innerHTML = PATH.map(([id,why],i) => { const x = C.find(c => c.id === id);
+  return `<a class="step" href="${x.url}" style="--c:${x.c}" ${x.ext ? 'target="_blank" rel="noopener"' : ''}><small>STEP ${i+1}</small><b>${x.title}</b><span>${why}</span></a>`; }).join('');
+
+const root = document.documentElement;
+const saved = localStorage.getItem('hub:theme');
+if (saved) root.dataset.theme = saved;
+else if (matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('hub:theme', root.dataset.theme); };
+</script>
+</body>
+</html>
