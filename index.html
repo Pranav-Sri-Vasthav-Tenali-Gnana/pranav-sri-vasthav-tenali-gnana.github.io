@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<meta name="robots" content="noindex, nofollow">
+<style>html.locked body>*:not(#gate){display:none!important}</style>
+<script>document.documentElement.classList.add('locked')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning Hub · Interactive engineering courses</title>
@@ -87,6 +90,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 @media (max-width:560px){.hero{padding-top:40px}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.card,.arr{transition:none}}
 </style>
+<script type="module" src="gate.js"></script>
 </head>
 <body>
 <header class="top">
