@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning Hub · Interactive engineering courses</title>
-<meta name="description" content="Six interactive, step-by-step engineering courses: SQL, REST APIs, FastAPI, Linux & Docker, System Design and AI Engineering.">
+<meta name="description" content="Seven interactive, step-by-step courses: SQL, REST APIs, FastAPI, Linux & Docker, System Design, AI Engineering and Interview Readiness.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1016'/><rect x='6' y='6' width='9' height='9' rx='2' fill='%232dd4bf'/><rect x='17' y='6' width='9' height='9' rx='2' fill='%23a78bfa'/><rect x='6' y='17' width='9' height='9' rx='2' fill='%23fbbf24'/><rect x='17' y='17' width='9' height='9' rx='2' fill='%23f87171'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .path{margin:56px 0 10px}
 .path h2{font-size:20px;margin-bottom:6px}
 .path > p{color:var(--muted);margin:0 0 18px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;counter-reset:s}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-left:3px solid var(--c)}
 .step:hover{background:var(--panel2)}
 .step small{font:600 11px 'IBM Plex Mono';color:var(--c)}
@@ -104,7 +104,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
   <section class="hero">
     <div class="eyebrow">Interactive engineering courses</div>
     <h1>Learn backend & AI engineering<br><span>one step at a time.</span></h1>
-    <p>Six hands-on courses with animated diagrams you step through, playgrounds that run in your browser, labs, quizzes and real code. Free, no sign-up, progress saved on your device.</p>
+    <p>Seven hands-on courses with animated diagrams you step through, playgrounds that run in your browser, labs, quizzes and real code. Private for now (sign in once to unlock every course); progress saved on your device.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -130,7 +130,8 @@ const I = {
   fast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>',
   docker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg>',
   sys:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="9" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v9M5.5 16.5V12h13v4.5"/></svg>',
-  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>'
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  prep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/></svg>',
 };
 const C = [
   {id:'sql', brand:'Joinery', title:'SQL', c:'#38bdf8', cat:'data', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-sql/', lessons:61, modules:14,
@@ -150,10 +151,13 @@ const C = [
    tags:['Load balancing','Sharding','Consensus','Queues','Scaling'], extra:'Animated diagrams'},
   {id:'ai', brand:'Grounded', title:'AI Engineering', c:'#a78bfa', cat:'ai', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-ai-engineering/', lessons:110, modules:25,
    p:'LLM foundations and prompting, embeddings and vector databases, RAG, agents, the LangChain ecosystem (LangGraph, LangMem, LangSmith), evaluation, production, security, fine-tuning, multimodal and voice.',
-   tags:['RAG','Agents','LangGraph','Vector DBs','Evals'], extra:'RAG & agent labs'}
+   tags:['RAG','Agents','LangGraph','Vector DBs','Evals'], extra:'RAG & agent labs'},
+  {id:'prep', brand:'Prep Kit', title:'Interview Readiness', c:'#f472b6', cat:'career', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/interview-prep/', lessons:18, modules:6,
+   p:'Self-introduction, the HR round, STAR stories from real work, resume walkthroughs and project deep dives, the techno-managerial round, CTC negotiation, notice periods and offers.',
+   tags:['Self-intro','HR round','STAR','CTC','Offers'], extra:'Practice Lab'}
 ];
-const PATH = [['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top']];
-const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI']];
+const PATH = [['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top'],['prep','Land the job']];
+const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI'],['career','Career']];
 
 const $ = s => document.querySelector(s);
 const own = C.filter(x => !x.ext);
@@ -161,7 +165,7 @@ $('#stats').innerHTML = [
   [C.length,'Courses'],
   [own.reduce((a,x)=>a+x.lessons,0)+'+','Lessons'],
   [own.reduce((a,x)=>a+x.modules,0)+'+','Modules'],
-  ['0','Sign-ups needed']
+  ['1','Sign-in for all']
 ].map(([b,s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
 
 $('#grid').innerHTML = C.map(x => `
