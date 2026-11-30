@@ -79,7 +79,9 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .path{margin:56px 0 10px}
 .path h2{font-size:20px;margin-bottom:6px}
 .path > p{color:var(--muted);margin:0 0 18px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+@media (min-width:980px){.steps{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-left:3px solid var(--c)}
 .step:hover{background:var(--panel2)}
 .step small{font:600 11px 'IBM Plex Mono';color:var(--c)}
