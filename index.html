@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning Hub · Interactive engineering courses</title>
-<meta name="description" content="Seven interactive, step-by-step courses: SQL, REST APIs, FastAPI, Linux & Docker, System Design, AI Engineering and Interview Readiness.">
+<meta name="description" content="Eight interactive, step-by-step courses: Python, SQL, REST APIs, FastAPI, Linux & Docker, System Design, AI Engineering and Interview Readiness.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1016'/><rect x='6' y='6' width='9' height='9' rx='2' fill='%232dd4bf'/><rect x='17' y='6' width='9' height='9' rx='2' fill='%23a78bfa'/><rect x='6' y='17' width='9' height='9' rx='2' fill='%23fbbf24'/><rect x='17' y='17' width='9' height='9' rx='2' fill='%23f87171'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
   <section class="hero">
     <div class="eyebrow">Interactive engineering courses</div>
     <h1>Learn backend & AI engineering<br><span>one step at a time.</span></h1>
-    <p>Seven hands-on courses with animated diagrams you step through, playgrounds that run in your browser, labs, quizzes and real code. Private for now (sign in once to unlock every course); progress saved on your device.</p>
+    <p>Eight hands-on courses with animated diagrams you step through, playgrounds that run in your browser, labs, quizzes and real code. Private for now (sign in once to unlock every course); progress saved on your device.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -131,9 +131,13 @@ const I = {
   docker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg>',
   sys:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="9" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v9M5.5 16.5V12h13v4.5"/></svg>',
   ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  py:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v3L2.5 12 4 14.5v3A2.5 2.5 0 0 0 6.5 20H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5v3l1.5 2.5-1.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M8.5 15h2.5M13 15h2.5"/></svg>',
   prep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/></svg>',
 };
 const C = [
+  {id:'py', brand:'Dunder', title:'Python in Depth', c:'#facc15', cat:'backend', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-python/', lessons:48, modules:14,
+   p:'Python at senior depth: the data model, closures and decorators inside out, generators, OOP and design patterns, descriptors and metaclasses, the GIL and asyncio, CPython internals and performance, typing, packaging and testing.',
+   tags:['Decorators','OOP & patterns','asyncio','Internals','Typing'], extra:'CPython playground & visualizer'},
   {id:'sql', brand:'Joinery', title:'SQL', c:'#38bdf8', cat:'data', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-sql/', lessons:61, modules:14,
    p:'MySQL 8 from SELECT to production: joins animated row by row, subqueries and CTEs, window functions, normalization 1NF to 5NF, indexes and EXPLAIN, transactions and locking, SQL vs NoSQL, and SQL from Python and Java.',
    tags:['Joins','Normalization','Window functions','Hibernate','SQLAlchemy'], extra:'In-browser SQL engine'},
@@ -156,7 +160,7 @@ const C = [
    p:'Self-introduction, the HR round, STAR stories from real work, resume walkthroughs and project deep dives, the techno-managerial round, CTC negotiation, notice periods and offers, plus defending every line of the resume (Django, Kafka, ML, AWS, Python).',
    tags:['Self-intro','HR round','STAR','CTC','Offers'], extra:'Practice Lab'}
 ];
-const PATH = [['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top'],['prep','Land the job']];
+const PATH = [['py','Master the language'],['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top'],['prep','Land the job']];
 const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI'],['career','Career']];
 
 const $ = s => document.querySelector(s);
