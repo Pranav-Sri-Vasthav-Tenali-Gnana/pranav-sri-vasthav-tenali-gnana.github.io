@@ -132,6 +132,7 @@ const I = {
   fast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>',
   docker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg>',
   sys:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="9" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v9M5.5 16.5V12h13v4.5"/></svg>',
+  kafka:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="5" height="8" rx="1.2"/><rect x="9.5" y="8" width="5" height="8" rx="1.2"/><rect x="16.5" y="8" width="5" height="8" rx="1.2" stroke-dasharray="2 2"/><path d="M19 19.5v2"/></svg>',
   ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
   py:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v3L2.5 12 4 14.5v3A2.5 2.5 0 0 0 6.5 20H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5v3l1.5 2.5-1.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M8.5 15h2.5M13 15h2.5"/></svg>',
   prep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/></svg>',
@@ -155,6 +156,9 @@ const C = [
   {id:'sys', brand:'Fanout', title:'System Design', c:'#f87171', cat:'infra', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-system-design/', lessons:130, modules:22,
    p:'Built on DDIA and System Design Interview: requests, latency and napkin maths, scaling to millions, load balancing, caching and CDNs, with replication, partitioning, consensus, data models, storage engines, replication, consensus, every interview design and AI systems (more modules landing).',
    tags:['Scaling','Load balancing','Caching','CDNs','Estimation'], extra:'Design Board & simulators'},
+  {id:'kafka', brand:'Offset', title:'Apache Kafka', c:'#fb923c', cat:'data', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-kafka/', lessons:5, modules:1,
+   p:'Kafka at production depth: the log, segments, indexes and compaction, KRaft, replication and the high watermark, producers and consumers inside out, rebalancing, exactly-once transactions, schemas, Connect and Debezium CDC, Kafka Streams, security, operations, MirrorMaker 2 and event-driven patterns (modules landing).',
+   tags:['Partitions','Replication','Exactly-once','Connect','Streams'], extra:'Animated partition logs'},
   {id:'ai', brand:'Grounded', title:'AI Engineering', c:'#a78bfa', cat:'ai', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-ai-engineering/', lessons:110, modules:25,
    p:'LLM foundations and prompting, embeddings and vector databases, RAG, agents, the LangChain ecosystem (LangGraph, LangMem, LangSmith), evaluation, production, security, fine-tuning, multimodal and voice.',
    tags:['RAG','Agents','LangGraph','Vector DBs','Evals'], extra:'RAG & agent labs'},
@@ -162,7 +166,7 @@ const C = [
    p:'Self-introduction, the HR round, STAR stories from real work, resume walkthroughs and project deep dives, the techno-managerial round, CTC negotiation, notice periods and offers, plus defending every line of the resume (Django, Kafka, ML, AWS, Python).',
    tags:['Self-intro','HR round','STAR','CTC','Offers'], extra:'Practice Lab'}
 ];
-const PATH = [['py','Master the language'],['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['ai','Add AI on top'],['prep','Land the job']];
+const PATH = [['py','Master the language'],['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['kafka','Stream it'],['ai','Add AI on top'],['prep','Land the job']];
 const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI'],['career','Career']];
 
 const $ = s => document.querySelector(s);
