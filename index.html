@@ -76,6 +76,10 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .arr{transition:transform .18s}
 .ext{position:absolute;top:18px;right:18px;font:600 10.5px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
 
+.extsec{margin:56px 0 0}
+.extsec h2{font-size:20px;margin-bottom:6px}
+.extsec > p{color:var(--muted);margin:0 0 18px;max-width:760px}
+.extsec .card .head{padding-right:84px}
 .path{margin:56px 0 10px}
 .path h2{font-size:20px;margin-bottom:6px}
 .path > p{color:var(--muted);margin:0 0 18px}
@@ -116,6 +120,12 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
   </div>
   <div class="grid" id="grid"></div>
 
+  <section class="extsec">
+    <h2>External resources</h2>
+    <p>Six free interactive sites from other creators, not part of these courses. They open in a new tab on their own sites, outside this sign-in, and their content and progress are theirs.</p>
+    <div class="grid" id="xgrid"></div>
+  </section>
+
   <section class="path">
     <h2>Suggested path</h2>
     <p>Each course stands on its own, but this order builds each one on the last.</p>
@@ -136,7 +146,32 @@ const I = {
   ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
   py:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6.5A2.5 2.5 0 0 0 4 6.5v3L2.5 12 4 14.5v3A2.5 2.5 0 0 0 6.5 20H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5v3l1.5 2.5-1.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M8.5 15h2.5M13 15h2.5"/></svg>',
   prep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/></svg>',
+  net:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
+  elec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>',
+  rover:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="1.5"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M12 9V5.5M10 5.5h4"/></svg>',
+  algo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V14M9 18V10M14 18V7M19 18V4M3 21h18"/></svg>',
 };
+const X = [
+  {id:'sys', brand:'Designed to Scale', title:'System Design', c:'#f87171', url:'https://designed-to-scale.vercel.app/',
+   p:'Step-through lessons on scaling one server to millions of users: vertical vs horizontal scaling, load balancing, caching, sharding and more, with 3D diagrams of each step.',
+   tags:['Scaling','Load balancing','Caching','Sharding'], extra:'designed-to-scale.vercel.app'},
+  {id:'net', brand:'Protocol Explorer', title:'Networking', c:'#38bdf8', url:'https://protocol-explorer-alpha.vercel.app/',
+   p:'Watch a request travel the network packet by packet: DNS resolution, TCP, HTTP, TLS, proxies and dozens more protocols, with a live packet-flow table by OSI layer.',
+   tags:['DNS','TCP','HTTP','TLS','OSI layers'], extra:'protocol-explorer-alpha.vercel.app'},
+  {id:'elec', brand:'Electronics 101', title:'Electronics', c:'#fbbf24', url:'https://electronics-101-six.vercel.app/',
+   p:'Hands-on 3D circuits: volts, amps and ohms, series and parallel, AC and DC, breadboards and the multimeter, with the maths for every circuit included.',
+   tags:['Circuits',"Ohm's law",'Breadboard','Multimeter'], extra:'electronics-101-six.vercel.app'},
+  {id:'chip', brand:'Learn Arduino', title:'Arduino', c:'#2dd4bf', url:'https://learn-arduino-red.vercel.app/',
+   p:'Meet the Arduino Uno board pin by pin, then build small projects (blink an LED, buttons, knobs, sensors) with the code to try for each one.',
+   tags:['Arduino Uno','Pinout','LEDs','Sensors'], extra:'learn-arduino-red.vercel.app'},
+  {id:'rover', brand:'RoverKit', title:'Robot Car Build', c:'#4ade80', url:'https://roverkit.vercel.app/',
+   p:'Build a full robot car step by step in 3D: gather the parts, mount motors and wheels, wire and code it, then drive it in a simulated test arena.',
+   tags:['Robotics','Motors','Wiring','Simulator'], extra:'roverkit.vercel.app'},
+  {id:'algo', brand:'AlgoLab', title:'Algorithms', c:'#fb923c', url:'https://byte-sized-algorithms.vercel.app/',
+   p:'Data structures and algorithms animated step by step: binary search, two pointers, sliding window and more across arrays, trees, graphs, DP and backtracking. Strong interview prep.',
+   tags:['Binary search','Two pointers','Sliding window','DP'], extra:'byte-sized-algorithms.vercel.app'},
+];
 const C = [
   {id:'py', brand:'Dunder', title:'Python in Depth', c:'#facc15', cat:'backend', url:'https://pranav-sri-vasthav-tenali-gnana.github.io/learn-python/', lessons:72, modules:15,
    p:'Python at senior depth: the data model, closures and decorators inside out, generators, OOP, all 23 Gang of Four design patterns in depth, descriptors and metaclasses, the GIL and asyncio, CPython internals and performance, typing, packaging and testing.',
@@ -187,11 +222,20 @@ $('#grid').innerHTML = C.map(x => `
     <div class="foot"><span>${x.ext ? x.extra : `${x.lessons} lessons · ${x.modules} modules`}</span><span class="go">Open <span class="arr">→</span></span></div>
   </a>`).join('');
 
+$('#xgrid').innerHTML = X.map(x => `
+  <a class="card" href="${x.url}" style="--c:${x.c}" target="_blank" rel="noopener noreferrer">
+    <span class="ext">External ↗</span>
+    <div class="head"><div class="glyph">${I[x.id]}</div><div class="name"><small>${x.brand}</small><h3>${x.title}</h3></div></div>
+    <p>${x.p}</p>
+    <div class="tags">${x.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="foot"><span>${x.extra}</span><span class="go">Visit <span class="arr">↗</span></span></div>
+  </a>`).join('');
+
 $('#filters').innerHTML = CATS.map(([k,l]) => `<button class="filter${k==='all'?' on':''}" data-k="${k}">${l}</button>`).join(' ');
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('.filter'); if (!b) return;
   document.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === b));
-  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.k !== 'all' && c.dataset.cat !== b.dataset.k));
+  document.querySelectorAll('#grid .card').forEach(c => c.classList.toggle('hide', b.dataset.k !== 'all' && c.dataset.cat !== b.dataset.k));
 });
 
 $('#steps').innerHTML = PATH.map(([id,why],i) => { const x = C.find(c => c.id === id);
