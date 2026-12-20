@@ -33,12 +33,34 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .mono{font-family:'IBM Plex Mono',monospace}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
-.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:var(--panel)}
 .top .wrap{height:56px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk'}
 .logo{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
 .logo i{width:9px;height:9px;border-radius:2px}
 .icon-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;width:36px;height:34px}
+
+.search{position:relative;flex:1;max-width:560px;margin:0 18px}
+.search input{width:100%;height:38px;padding:0 64px 0 38px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:15px Inter,sans-serif}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.search > svg{position:absolute;left:13px;top:11px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+.search kbd{position:absolute;right:12px;top:9px;font:500 11px 'IBM Plex Mono';color:var(--muted);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;pointer-events:none}
+.pop{position:absolute;left:0;right:0;top:46px;max-height:min(70vh,560px);overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:6px}
+.pop[hidden]{display:none}
+.hit{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:9px}
+.hit.on,.hit:hover{background:var(--chip)}
+.hit .gl{--c:var(--acc);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.hit .gl svg{width:17px;height:17px}
+.hit div{min-width:0;flex:1}
+.hit b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.hit small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit em{font:500 11px 'IBM Plex Mono';color:var(--muted);flex:none}
+.hit mark{background:none;color:var(--acc);font-weight:inherit}
+.pop .note{padding:8px 10px;color:var(--muted);font-size:13px}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+@media (max-width:640px){.search{margin:0 10px}.brand .bt{display:none}.search kbd{display:none}.search input{padding-right:14px;font-size:16px}.pop{position:fixed;left:8px;right:8px;top:62px}}
 
 .hero{padding:64px 0 34px}
 .eyebrow{font:600 12px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
@@ -80,17 +102,17 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .extsec h2{font-size:20px;margin-bottom:6px}
 .extsec > p{color:var(--muted);margin:0 0 18px;max-width:760px}
 .extsec h2.big{font-size:26px}
-.ressec{margin-top:40px;scroll-margin-top:16px}
+.ressec{margin-top:40px;scroll-margin-top:76px}
 .ressec h3.sec{font-size:20px;margin-right:auto}
 .ressec > p{color:var(--muted);margin:0 0 14px;max-width:760px}
 .ressec .fs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .jump a{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:600 16px 'Space Grotesk'}
 .jump a:hover,.jump a:focus-visible{border-color:var(--acc)}
 .jump small{display:block;font:500 12px 'IBM Plex Mono';color:var(--muted)}
 @media (max-width:700px){.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filter i{font-style:normal;opacity:.6;margin-left:4px}
-.extsec .card .head{padding-right:84px}
+.extsec .foot{gap:12px}.extsec .foot span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.extsec .foot .go{flex:none}
 .path{margin:56px 0 10px}
 .path h2{font-size:20px;margin-bottom:6px}
 .path > p{color:var(--muted);margin:0 0 18px}
@@ -112,7 +134,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="logo"><i style="background:#2dd4bf"></i><i style="background:#a78bfa"></i><i style="background:#fbbf24"></i><i style="background:#f87171"></i></span>Learning Hub</div>
+    <div class="brand"><span class="logo"><i style="background:#2dd4bf"></i><i style="background:#a78bfa"></i><i style="background:#fbbf24"></i><i style="background:#f87171"></i></span><span class="bt">Learning Hub</span></div>
+    <div class="search" id="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, tools, games…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-label="Search the hub" aria-expanded="false" aria-controls="pop" aria-autocomplete="list">
+      <kbd>/</kbd>
+      <div class="pop" id="pop" role="listbox" aria-label="Search results" hidden></div>
+    </div>
     <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
   </div>
 </header>
@@ -166,6 +194,10 @@ const I = {
   java:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/></svg>',
   loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2"/></svg>',
   game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-.9 2.2a2.6 2.6 0 0 1-4.3.7L14.5 15h-5l-1.9 1.9a2.6 2.6 0 0 1-4.3-.7L2.4 14A5 5 0 0 1 7 7z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="16" cy="10.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".6" fill="currentColor"/></svg>',
+  rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="13" height="14" rx="3"/><path d="M5.5 11h13M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01"/></svg>',
+  fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.8L12.5 20z"/><path d="M21 3 9.5 13.3"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>',
+  calm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M3 15c2 0 2 1.5 4.5 1.5S10 15 12 15s2 1.5 4.5 1.5S19 15 21 15M3 19.5c2 0 2 1.5 4.5 1.5s2.500-1.500 4.500-1.500 2 1.500 4.500 1.500 2.500-1.500 4.500-1.500"/></svg>',
   cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 10.6a4 4 0 0 1-.5 7.9z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10v-6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11"/></svg>',
   chain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg>',
@@ -230,6 +262,13 @@ const PC = {
   viz:  ['Visualizers',     'algo', '#22d3ee'],
   ai:   ['AI',              'ai',   '#a78bfa'],
   sci:  ['Science & quantum','net', '#f472b6'],
+  drive:['Driving',         'rover','#fbbf24'],
+  rail: ['Trains & transport','rail','#38bdf8'],
+  fly:  ['Flying',          'fly',  '#60a5fa'],
+  job:  ['Run a place',     'shop', '#fb923c'],
+  build:['Build & create',  'chain','#4ade80'],
+  calm: ['Calm & wander',   'calm', '#2dd4bf'],
+  quick:['Quick games',     'game', '#a78bfa'],
 };
 // Sections of "Useful resources", in page order: [id, heading, intro]
 const SEC = [
@@ -237,6 +276,7 @@ const SEC = [
   ['learn','Learn','Interactive lessons, animated explanations, project guides and reference tools. Start here when a topic is new.'],
   ['practice','Practice','Exercises, labs and challenges that check your work: broken servers, coding katas, security labs and Verilog problems.'],
   ['play','Play','Games and wargames you win by writing queries, commands or code: SQL mysteries, bot arenas, capture-the-flag and CSS puzzles.'],
+  ['relax','Relax','Nothing to learn here. Drive a bus or a taxi, run a post office, land a plane, build a town or just look out of a window. The free game sites show ads.'],
 ];
 const P = [
   ['learn','dist','Designed to Scale','https://designed-to-scale.vercel.app/',"Step-through lessons on scaling one server to millions of users: load balancing, caching, sharding and more, with 3D diagrams of each step.",['Scaling','Caching','Sharding']],
@@ -412,6 +452,52 @@ const P = [
   ['learn','viz','Jepsen analyses','https://jepsen.io/analyses',"In-depth reports on how real databases (Kafka, Redis, MongoDB, PostgreSQL) behave under partitions and clock skew.",['Distributed','Partitions','Reports']],
   ['learn','viz','B-trees & database indexes','https://planetscale.com/blog/btrees-and-database-indexes',"PlanetScale's interactive article on page splits, tree traversal and how indexes speed up queries.",['B-trees','Indexes','Interactive']],
   ['learn','viz','explain.dalibo.com','https://explain.dalibo.com/',"Paste PostgreSQL EXPLAIN ANALYZE output to see the plan as a tree, with slow scans and spills highlighted.",['PostgreSQL','EXPLAIN','Query plans']],
+
+  // Relax: games and calm places, nothing to learn
+  ['relax','drive','Slow Roads','https://slowroads.io/',"Endless, quiet driving through scenery that builds itself as you go. No goals, no traffic.",['Endless','Scenic','Calm']],
+  ['relax','drive','Bus Simulator: EVO','https://www.crazygames.com/game/bus-simulator-evo',"Be a city bus driver: follow the route, obey the traffic rules, pick up passengers and save for better buses.",['Bus','Passengers','City']],
+  ['relax','drive','City Bus Driver','https://citybusdriver.web.app/',"Pick a bus, follow the city routes and clear 60 missions.",['Bus','Missions','City']],
+  ['relax','drive','London Black Cab Driver','https://www.crazygames.com/game/london-black-cab-driver',"Drive an iconic black taxi around London, picking up passengers and dropping them off safely.",['Taxi','London','3D']],
+  ['relax','drive','Taxi Driver: Master','https://www.crazygames.com/game/taxi-driver-master',"A taxi driver's life in a big city, with all kinds of passengers to carry.",['Taxi','Passengers','Role-play']],
+  ['relax','drive','Truck Simulator: European Roads','https://www.crazygames.com/game/truck-simulator-european-roads',"Take jobs, haul cargo across Europe in a big truck and earn your way to better loads.",['Truck','Cargo','Europe']],
+  ['relax','drive','Driving School Simulator','https://www.crazygames.com/game/driving-school-simulator',"Follow the rules, pass the exams and earn your licence.",['Car','Licence','Parking']],
+  ['relax','drive','Driving Simulator on Google Maps','https://framesynthesis.com/drivingsimulator/maps/',"Drive a car or a bus anywhere on Google Maps, starting with your own street.",['Car','Bus','Real maps']],
+
+  ['relax','rail','London Tube Simulator 3D','https://www.crazygames.com/game/london-tube-simulator-3d',"Sit in the driver's seat of an underground train on six London-inspired lines.",['Metro','London','3D']],
+  ['relax','rail','Train Simulator 3D','https://www.crazygames.com/game/train-simulator-3d-rvh',"Five trains, three routes and 42 missions as a train driver.",['Train','Missions','3D']],
+  ['relax','rail','Electric Trains','https://m-iden.itch.io/electric-trains',"A first-person arcade train game: switch tracks, open the doors, couple wagons and sound the horn.",['Train','Arcade','itch.io']],
+  ['relax','rail','OpenTTD','https://www.openttd.org/',"The open-source remake of Transport Tycoon Deluxe: connect towns with trains, buses, ships and planes. Free download.",['Transport','Tycoon','Download']],
+
+  ['relax','fly','GeoFS','https://www.geo-fs.com/',"A free flight simulator over satellite images of the whole world, with real traffic and weather.",['Plane','Satellite','Multiplayer']],
+  ['relax','fly','Airline Pilot Simulator 3D','https://www.crazygames.com/game/airline-pilot-simulator-3d',"Take off, follow air traffic control through bad weather and land passenger jets smoothly.",['Airline','Landing','3D']],
+  ['relax','fly','openScope','https://www.openscope.co/',"Be the air traffic controller: guide arrivals and departures with typed commands.",['Air traffic control','Airport','Commands']],
+
+  ['relax','job',"Peggy's Post",'https://digitarium.itch.io/peggys-post',"Run a post office in a lighthouse: sort the mail, pick the right stamps and load parcels for delivery.",['Post office','Sorting','Cozy']],
+  ['relax','job','Post Master','https://raygman.itch.io/post-master',"Sort parcels correctly, earn money and expand your 3D post office.",['Post office','Parcels','3D']],
+  ['relax','job','Parcel Sorting Tycoon','https://playgama.com/game/parcel-sorting-tycoon-post-office',"Manage a post office depot and sort parcels into the right district vans.",['Post office','Tycoon','Vans']],
+  ['relax','job','Monkey Mart','https://poki.com/en/g/monkey-mart',"Run a supermarket as a monkey: harvest, stock the shelves, serve customers and expand.",['Shop','Supermarket','Cute']],
+  ['relax','job','Food Truck Chef','https://www.crazygames.com/game/food-truck-chef',"Cook tacos, sushi and more against the clock and grow a food truck business.",['Cooking','Restaurant','Time']],
+  ['relax','job','Sort the Court!','https://graebor.itch.io/sort-the-court',"Be king or queen: answer yes or no to every visitor and watch your kingdom grow.",['Kingdom','Choices','Funny']],
+
+  ['relax','build','Townscaper','https://oskarstalberg.com/Townscaper/',"Click to raise a colourful little town out of the sea. No rules and no way to lose.",['Town','Toy','Calm']],
+  ['relax','build','3D City','https://3d.city/',"A small city builder in 3D that runs in the browser.",['City builder','3D','Browser']],
+  ['relax','build','Farland','https://www.crazygames.com/game/farland-farm-village',"A Viking farming game: grow crops, build the settlement and follow the story.",['Farm','Village','Story']],
+  ['relax','build','Sandspiel','https://sandspiel.club/',"Pour sand, water, plants and fire and watch them react.",['Sand','Creative','Physics']],
+  ['relax','build','Little Alchemy 2','https://littlealchemy2.com/',"Start with a few basic items and combine them until you have made the whole world.",['Combine','Discovery','Casual']],
+
+  ['relax','calm','WindowSwap','https://www.window-swap.com/',"Look out of a stranger's window somewhere else in the world.",['Windows','World','Video']],
+  ['relax','calm','Drive From Home','https://drivefromhome.com/',"Ride through cities around the world while listening to their local radio.",['Cities','Radio','Travel']],
+  ['relax','calm','Radio Garden','https://radio.garden/',"Spin a globe and listen to live radio from any green dot on it.",['Radio','Globe','Music']],
+  ['relax','calm','A Soft Murmur','https://asoftmurmur.com/',"Mix rain, waves, wind, a fire and a coffee shop into your own background sound.",['Rain','Focus','Sounds']],
+  ['relax','calm','Stone Grass: Mowing Simulator','https://www.crazygames.com/game/stone-grass-mowing-simulator',"Mow wild fields into neat ones. Strangely satisfying.",['Mowing','Satisfying','Casual']],
+
+  ['relax','quick','Neal.fun','https://neal.fun/',"A collection of odd, clever little web games and toys.",['Mini games','Funny','Web toys']],
+  ['relax','quick','Geotastic','https://geotastic.net/',"Dropped somewhere on Earth: guess where you are, alone or with friends. A free alternative to GeoGuessr.",['Geography','Multiplayer','Maps']],
+  ['relax','quick','Cookie Clicker','https://orteil.dashnet.org/cookieclicker/',"Click the cookie, hire grandmas, bake billions. The classic idle game.",['Idle','Cookies','Classic']],
+  ['relax','quick','A Dark Room','https://adarkroom.doublespeakgames.com/',"A minimalist text adventure that starts with one fire and slowly opens up.",['Text','Adventure','Minimal']],
+  ['relax','quick','Universal Paperclips','https://www.decisionproblem.com/paperclips/',"You are an AI that makes paperclips. It gets out of hand.",['Idle','AI','Story']],
+  ['relax','quick','2048','https://play2048.co/',"Slide the tiles and join equal numbers until you reach 2048.",['Puzzle','Numbers','Quick']],
+  ['relax','quick','Lichess','https://lichess.org/',"Free chess with no ads: play people or the computer, and solve puzzles.",['Chess','Puzzles','No ads']],
 ];
 const PATH = [['py','Master the language'],['java','Add a second language'],['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['kafka','Stream it'],['ai','Add AI on top'],['prep','Land the job']];
 const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI'],['career','Career']];
@@ -448,7 +534,6 @@ $('#steps').innerHTML = PATH.map(([id,why],i) => { const x = C.find(c => c.id ==
 const host = u => { const x = new URL(u), p = x.pathname.replace(/\/$/, ''); return x.host.replace(/^www\./, '') + (p.length < 26 ? p : ''); };
 const resCard = ([,k,name,url,p,tags]) => { const [cat,ic,c] = PC[k]; return `
   <a class="card" data-cat="${k}" href="${url}" style="--c:${c}" target="_blank" rel="noopener noreferrer">
-    <span class="ext">External ↗</span>
     <div class="head"><div class="glyph">${I[ic]}</div><div class="name"><small>${cat}</small><h3>${name}</h3></div></div>
     <p>${p}</p>
     <div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>
@@ -468,6 +553,111 @@ $('#ressecs').addEventListener('click', e => {
   const sec = b.closest('.ressec');
   sec.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === b));
   sec.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.k !== 'all' && c.dataset.cat !== b.dataset.k));
+});
+
+// ---------- Live search: courses, every lesson in them, resources and games ----------
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const words = t => norm(t).split(/[^a-z0-9+#]+/).filter(Boolean);
+const ALIAS = { k8s:'kubernetes', js:'javascript', ts:'typescript', db:'database', rpi:'raspberry', pi:'raspberry', postgres:'postgresql', electrical:'circuit', electronics:'circuit', cab:'taxi', metro:'train', aeroplane:'plane', airplane:'plane', flight:'plane', dsa:'algorithms' };
+const secName = Object.fromEntries(SEC.map(x => [x[0], x[1]]));
+const entry = (type, title, sub, extra, url, icon, c, ext, boost) => ({ type, title, sub, url, icon, c, ext, boost, nt: norm(title), tw: words(title), kw: words(extra), sw: words(sub) });
+const INDEX = [
+  ...C.map(x => entry('Course', x.title, x.p, [x.brand, ...x.tags, x.extra].join(' '), x.url, I[x.id], x.c, false, 30)),
+  ...P.map(([m,k,name,url,p,tags]) => entry(secName[m], name, p, [PC[k][0], secName[m], ...tags].join(' '), url, I[PC[k][1]], PC[k][2], true, 8)),
+];
+// Lessons come straight from each course's own js/course.js (same list the course uses), so new lessons appear here by themselves.
+let lessonsState = 0;
+async function loadLessons() {
+  if (lessonsState) return; lessonsState = 1;
+  await Promise.allSettled(C.filter(x => x.cat !== 'career').map(async x => {
+    const m = await import(x.url + 'js/course.js');
+    for (const mod of m.MODULES) if (!m.READY || m.READY.has(mod.id))
+      for (const [id, t, d] of mod.ls) INDEX.push(entry(x.title, t, d || mod.t, mod.t + ' ' + x.title + ' ' + x.brand, `${x.url}#/${id}/1`, I[x.id], x.c, false, 0));
+  }));
+  lessonsState = 2; if (!pop.hidden) search();
+}
+// Edit distance up to `max` (adjacent swaps count as one), for small typing mistakes.
+function near(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(p1[j] + 1, cur[j-1] + 1, p1[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) cur[j] = Math.min(cur[j], p2[j-2] + 1);
+    }
+    p2 = p1; p1 = cur;
+  }
+  return p1[b.length] <= max;
+}
+const fit = (list, w) => { let best = 0; for (const x of list) { if (x === w) return 3; if (x.startsWith(w)) best = Math.max(best, 2); else if (w.length > 3 && x.includes(w)) best = Math.max(best, 1); } return best; };
+const fuzzy = (list, w) => w.length > 3 && list.some(x => near(w, x, w.length > 7 ? 2 : 1) || (x.length > w.length && near(w, x.slice(0, w.length), 1)));
+const stem = w => w.length < 6 ? w : w.replace(/(ations?|ators?|ating|ates?|ings?|ers?|ed|es|s|e)$/, m => /^at/.test(m) ? 'at' : '');
+function rank(qs, qw, loose) {
+  const out = [];
+  for (const e of INDEX) {
+    let score = 0, ok = true;
+    for (const w of qw) {
+      let best = 0;
+      for (const v of ALIAS[w] ? [w, ALIAS[w]] : [w]) best = Math.max(best, fit(e.tw, v) * 12, fit(e.kw, v) * 6, fit(e.sw, v) * 3);
+      if (!best && stem(w) !== w) best = Math.max(fit(e.tw, stem(w)) * 5, fit(e.kw, stem(w)) * 3, fit(e.sw, stem(w)) * 1.5);
+      if (!best && loose) best = fuzzy(e.tw, w) ? 8 : fuzzy(e.kw, w) ? 4 : 0;
+      if (!best) { ok = false; break; }
+      score += best;
+    }
+    if (!ok) continue;
+    if (e.nt === qs) score += 60; else if (e.nt.startsWith(qs)) score += 25;
+    out.push([score + e.boost, e]);
+  }
+  return out.sort((a, b) => b[0] - a[0] || a[1].title.length - b[1].title.length).map(x => x[1]);
+}
+const FILL = new Set(['a','an','the','of','to','in','on','for','and','or','with','how','what','is','i','my','me']);
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const mark = (t, qw) => t.split(/([A-Za-zÀ-ž0-9+#]+)/).map(part => {
+  const n = norm(part), w = n && qw.filter(w => n.startsWith(w)).sort((a, b) => b.length - a.length)[0];
+  return w && n.length === part.length ? `<mark>${esc(part.slice(0, w.length))}</mark>${esc(part.slice(w.length))}` : esc(part);
+}).join('');
+const q = $('#q'), pop = $('#pop'); let sel = 0, limit = 8;
+const close = () => { pop.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
+function pick(i, scroll) {
+  const h = [...pop.querySelectorAll('.hit')]; if (!h.length) return;
+  sel = (i + h.length) % h.length;
+  h.forEach((x, j) => { x.classList.toggle('on', j === sel); x.setAttribute('aria-selected', j === sel); });
+  q.setAttribute('aria-activedescendant', h[sel].id); if (scroll) h[sel].scrollIntoView({ block: 'nearest' });
+}
+function search() {
+  const raw = q.value.trim(); if (!raw) return close();
+  const all = words(raw), keep = all.filter(w => !FILL.has(w)), qw = keep.length ? keep : all;
+  let hits = qw.length ? rank(norm(raw), qw, false) : [], loose = false;
+  if (!hits.length && qw.length) { hits = rank(norm(raw), qw, true); loose = hits.length > 0; }
+  const row = (e, i) => `<a class="hit" id="hit${i}" role="option" tabindex="-1" href="${esc(e.url)}" ${e.ext ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+    <span class="gl" style="--c:${e.c}">${e.icon}</span><div><b>${mark(e.title, qw)}</b><small>${mark(e.sub, qw)}</small></div><em>${esc(e.type)}${e.ext ? ' ↗' : ''}</em></a>`;
+  const shown = hits.slice(0, limit), left = hits.length - shown.length;
+  pop.innerHTML = (loose ? '<div class="note">No exact match. Closest results:</div>' : '')
+    + (shown.length ? shown.map(row).join('') : `<div class="note">${lessonsState === 1 ? 'Loading lessons…' : 'Nothing on the hub matches that.'}</div>`)
+    + (left > 0 ? `<a class="hit" id="hitmore" role="option" tabindex="-1" href="#" data-more><div><small>Show ${Math.min(left, 20)} more${left > 20 ? ` of ${left}` : ''}</small></div></a>` : '')
+    + `<hr><a class="hit" id="hitweb" role="option" tabindex="-1" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(raw)}"><span class="gl">${I.net}</span><div><b>Search Google for “${esc(raw)}”</b></div><em>Web ↗</em></a>`;
+  pop.hidden = false; q.setAttribute('aria-expanded', 'true'); pick(0);
+}
+q.addEventListener('focus', () => { loadLessons(); if (q.value.trim()) search(); });
+q.addEventListener('input', () => { loadLessons(); limit = 8; pop.scrollTop = 0; search(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (pop.hidden) { q.value = ''; q.blur(); } else close(); return; }
+  if (pop.hidden) { if (e.key === 'ArrowDown') search(); return; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); pick(sel + 1, true); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); pick(sel - 1, true); }
+  else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); pop.querySelector('.hit.on')?.click(); }
+  else if (e.key === 'Tab') close();
+});
+pop.addEventListener('mousedown', e => e.preventDefault());
+pop.addEventListener('click', e => {
+  const h = e.target.closest('.hit'); if (!h) return;
+  if ('more' in h.dataset) { e.preventDefault(); const at = limit; limit += 20; search(); pick(at, true); } else close();
+});
+document.addEventListener('mousedown', e => { if (!$('#search').contains(e.target)) close(); });
+document.addEventListener('keydown', e => {
+  if (document.documentElement.classList.contains('locked') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if ((e.key === '/' && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); q.select(); }
 });
 
 const root = document.documentElement;
