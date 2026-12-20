@@ -62,6 +62,31 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 @media (max-width:640px){.search{margin:0 10px}.brand .bt{display:none}.search kbd{display:none}.search input{padding-right:14px;font-size:16px}.pop{position:fixed;left:8px;right:8px;top:62px}}
 
+.side{position:fixed;top:57px;left:0;bottom:0;width:248px;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px 56px;z-index:15}
+.side .lbl{font:600 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 10px 6px}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.35;color:var(--muted)}
+.side a:hover{background:var(--chip);color:var(--text)}
+.side a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.side a i{font:500 11.5px 'IBM Plex Mono';opacity:.75}
+.side .sec > a{font-weight:600;color:var(--text)}
+.side .sec.on > a{background:var(--acc-bg);box-shadow:inset 3px 0 0 var(--acc)}
+.side .sub{display:none;margin:2px 0 8px 13px;padding-left:8px;border-left:1px solid var(--line2)}
+.side .sec.on .sub{display:block}
+.side .sub a{font-size:13px;padding:5px 9px}
+.side .sub a.on{color:var(--acc);font-weight:600}
+.navbtn{display:none;margin-right:10px}
+.top .brand{margin-right:auto}.top .search{margin-right:auto}
+.shade{display:none}
+#courses,#path,#resources{scroll-margin-top:76px}
+#live,.ressec .fs{scroll-margin-top:72px}
+@media (min-width:1100px){.page{margin-left:248px}.top .wrap{max-width:none}#jump{display:none}}
+@media (max-width:1099px){
+  .navbtn{display:block}
+  .side{top:0;z-index:40;width:min(300px,84vw);visibility:hidden;transform:translateX(-100%);transition:transform .18s,visibility .18s}
+  .side.open{visibility:visible;transform:none;box-shadow:var(--shadow)}
+  .side.open + .shade{display:block;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5)}
+}
+
 .hero{padding:64px 0 34px}
 .eyebrow{font:600 12px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:12px 0 16px;letter-spacing:-.02em}
@@ -142,13 +167,14 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 
 footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);font-size:13px}
 @media (max-width:560px){.hero{padding-top:40px}.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.card,.arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.card,.arr,.side{transition:none}}
 </style>
 <script type="module" src="gate.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <button class="icon-btn navbtn" id="navbtn" aria-label="Sections" aria-expanded="false" aria-controls="side" title="Sections">☰</button>
     <div class="brand"><span class="logo"><i style="background:#2dd4bf"></i><i style="background:#a78bfa"></i><i style="background:#fbbf24"></i><i style="background:#f87171"></i></span><span class="bt">Learning Hub</span></div>
     <div class="search" id="search" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -160,6 +186,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
   </div>
 </header>
 
+<nav class="side" id="side" aria-label="Sections"></nav>
+<div class="shade" id="shade"></div>
+
+<div class="page">
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">Interactive engineering courses</div>
@@ -168,13 +198,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
     <div class="stats" id="stats"></div>
   </section>
 
-  <div class="bar">
+  <div class="bar" id="courses">
     <h2>Courses</h2>
     <div id="filters" role="group" aria-label="Filter courses"></div>
   </div>
   <div class="grid" id="grid"></div>
 
-  <section class="path">
+  <section class="path" id="path">
     <h2>Suggested path</h2>
     <p>Each course stands on its own, but this order builds each one on the last.</p>
     <div class="steps" id="steps"></div>
@@ -189,6 +219,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 </main>
 
 <footer><div class="wrap">Built as static pages on GitHub Pages. Progress in each course is stored in your browser only.</div></footer>
+</div>
 
 <script>
 const I = {
@@ -665,6 +696,58 @@ $('#live').addEventListener('click', e => {
 $('#live').addEventListener('change', e => { if (e.target.id === 'liverepo') { live.repo = e.target.value; live.n = 8; showIssues(); $('#liverepo').focus(); } });
 // Load the first area only when the list is about to be seen.
 new IntersectionObserver((en, ob) => { if (en.some(x => x.isIntersecting)) { ob.disconnect(); if (!live.group) loadIssues('Python'); } }, { rootMargin: '200px' }).observe($('#live'));
+
+// ---------- Left navigation: follows the scroll position, opens the current section's groups ----------
+const side = $('#side');
+const navSec = (id, label, n, sub = '') => `<div class="sec" data-sec="${id}"><a href="#${id}">${label}${n ? `<i>${n}</i>` : ''}</a>${sub && `<div class="sub">${sub}</div>`}</div>`;
+side.innerHTML = '<div class="lbl">Courses</div>'
+  + navSec('courses', 'All courses', C.length, C.map(x => `<a href="${x.url}">${x.title}</a>`).join(''))
+  + navSec('path', 'Suggested path', PATH.length)
+  + '<div class="lbl">Useful resources</div>'
+  + SEC.map(([id, l]) => { const items = P.filter(x => x[0] === id);
+      return navSec('res-' + id, l, items.length, (id === 'solve' ? '<a href="#live">Open issues (live)</a>' : '') + Object.keys(PC).map(k => [k, items.filter(x => x[1] === k).length]).filter(x => x[1])
+        .map(([k, n]) => `<a href="#res-${id}" data-k="${k}">${PC[k][0]}<i>${n}</i></a>`).join('')); }).join('');
+const navTo = [...side.querySelectorAll('.sec')].map(el => ({ el, at: document.getElementById(el.dataset.sec) }));
+let navOn = null;
+function spy() {
+  if (!navTo[0].at.offsetParent) return; // still hidden behind the sign-in
+  let cur = navTo[0];
+  for (const x of navTo) if (x.at.getBoundingClientRect().top <= 140) cur = x;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = navTo[navTo.length - 1];
+  if (cur !== navOn) {
+    navOn = cur; navTo.forEach(x => { x.el.classList.toggle('on', x === cur); x.el.firstChild.toggleAttribute('aria-current', x === cur); });
+    const a = cur.el.getBoundingClientRect(), b = side.getBoundingClientRect();
+    if (a.top < b.top || a.bottom > b.bottom - 50) side.scrollTop += a.top - b.top - 60;
+  }
+  const f = cur.at.querySelector('.filter.on:not(.lf)')?.dataset.k;
+  cur.el.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x.dataset.k === f));
+}
+let spyWait = false;
+addEventListener('scroll', () => { if (!spyWait) { spyWait = true; requestAnimationFrame(() => { spyWait = false; spy(); }); } }, { passive: true });
+addEventListener('resize', spy);
+$('#ressecs').addEventListener('click', e => { if (e.target.closest('.filter')) spy(); });
+const drawer = open => { side.classList.toggle('open', open); $('#navbtn').setAttribute('aria-expanded', open); if (open) side.querySelector('.sec.on > a')?.focus(); };
+$('#navbtn').onclick = () => drawer(!side.classList.contains('open'));
+$('#shade').onclick = () => drawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { drawer(false); $('#navbtn').focus(); } });
+side.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.hash && a.getAttribute('href')[0] === '#') {
+    e.preventDefault();
+    const sec = document.querySelector(a.getAttribute('href')), k = a.dataset.k || (sec.classList.contains('ressec') ? 'all' : '');
+    if (k) sec.querySelector(`.fs:not(.live .fs) [data-k="${k}"]`).click();
+    (a.dataset.k ? sec.querySelector(':scope > .fs') : sec).scrollIntoView();
+    history.replaceState(null, '', a.getAttribute('href'));
+  }
+  drawer(false); spy();
+});
+// Runs when the page first becomes visible (after sign-in) and whenever its height changes.
+let shown = false;
+new ResizeObserver(() => {
+  if (!navTo[0].at.offsetParent) return;
+  if (!shown) { shown = true; if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+  spy();
+}).observe(document.querySelector('main'));
 
 // ---------- Live search: courses, every lesson in them, resources and games ----------
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
