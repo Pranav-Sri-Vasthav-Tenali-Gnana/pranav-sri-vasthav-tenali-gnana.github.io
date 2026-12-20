@@ -106,11 +106,26 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .ressec h3.sec{font-size:20px;margin-right:auto}
 .ressec > p{color:var(--muted);margin:0 0 14px;max-width:760px}
 .ressec .fs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-.jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .jump a{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:600 16px 'Space Grotesk'}
 .jump a:hover,.jump a:focus-visible{border-color:var(--acc)}
 .jump small{display:block;font:500 12px 'IBM Plex Mono';color:var(--muted)}
+@media (max-width:980px){.jump{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.live{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 22px}
+.live h4{font:600 17px 'Space Grotesk';margin:0 0 4px}
+.live > p{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:760px}
+.live .fs{margin-bottom:10px}
+.live label{font-size:13px;color:var(--muted)}
+.live select{font:13px Inter,sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;margin-left:6px;max-width:100%}
+.issues{list-style:none;margin:10px 0 0;padding:0}
+.issues li{border-top:1px solid var(--line)}
+.issues a{display:block;padding:10px 4px}
+.issues a:hover b,.issues a:focus-visible b{color:var(--acc)}
+.issues b{display:block;font-weight:600;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.issues small{font:500 12px 'IBM Plex Mono';color:var(--muted)}
+.live .msg{color:var(--muted);font-size:14px;margin:12px 0 0}
+.live .more{margin-top:12px}
 .filter i{font-style:normal;opacity:.6;margin-left:4px}
 .extsec .foot{gap:12px}.extsec .foot span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.extsec .foot .go{flex:none}
 .path{margin:56px 0 10px}
@@ -194,6 +209,9 @@ const I = {
   java:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/></svg>',
   loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2"/></svg>',
   game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-.9 2.2a2.6 2.6 0 0 1-4.3.7L14.5 15h-5l-1.9 1.9a2.6 2.6 0 0 1-4.3-.7L2.4 14A5 5 0 0 1 7 7z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="16" cy="10.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".6" fill="currentColor"/></svg>',
+  wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 6.500a5 5 0 0 1-6.600 5.900L7 19.300a2 2 0 0 1-2.800-2.800l6.900-6.900A5 5 0 0 1 17 3l-3 3 .8 2.700 2.700.8z"/></svg>',
+  find:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.500 20.500-4.500-4.500M11 8.500v5M8.500 11h5"/></svg>',
+  branch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.300"/><circle cx="6" cy="19" r="2.300"/><circle cx="18" cy="8" r="2.300"/><path d="M6 7.300v9.400M18 10.300c0 4-5 4-9.800 6"/></svg>',
   rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="13" height="14" rx="3"/><path d="M5.5 11h13M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01"/></svg>',
   fly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.8L12.5 20z"/><path d="M21 3 9.5 13.3"/></svg>',
   shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>',
@@ -241,6 +259,10 @@ const C = [
 ];
 // Useful resources from other creators: [section, subject, name, url, description, tags]
 const PC = {
+  fix:  ['Fix broken systems','wrench','#f87171'],
+  make: ['Build a real system','tool', '#4ade80'],
+  find: ['Find issues to fix','find', '#38bdf8'],
+  repo: ['Project issue lists','branch','#a78bfa'],
   cloud:['Cloud & servers', 'cloud','#60a5fa'],
   linux:['Linux & OS',      'docker','#fbbf24'],
   net:  ['Networks',        'net',  '#38bdf8'],
@@ -272,6 +294,7 @@ const PC = {
 };
 // Sections of "Useful resources", in page order: [id, heading, intro]
 const SEC = [
+  ['solve','Solve real problems','Someone hands you a system and you make it work: broken servers to fix, real systems to build, and open issues in open-source projects that you can fix and get merged.'],
   ['sim','Simulators','Run the real thing without owning it: clouds and servers, Linux machines, networks, circuits, Arduino and Raspberry Pi boards, chips, CPUs and robots.'],
   ['learn','Learn','Interactive lessons, animated explanations, project guides and reference tools. Start here when a topic is new.'],
   ['practice','Practice','Exercises, labs and challenges that check your work: broken servers, coding katas, security labs and Verilog problems.'],
@@ -365,7 +388,7 @@ const P = [
   ['play','sql','SQL Police Department','https://sqlpd.com/',"Bite-sized crime-solving data investigations, played right in the browser.",['Queries','Cases','Bite-sized']],
   ['play','sql','Schemaverse','https://schemaverse.com/',"A space strategy MMO played entirely inside PostgreSQL: command fleets and mine planets with SQL and PL/pgSQL.",['PostgreSQL','PL/pgSQL','MMO']],
   ['learn','sql','SQLBolt','https://sqlbolt.com/',"Short interactive SQL lessons, each checked instantly against live in-browser tables.",['Lessons','Exercises','Basics']],
-  ['practice','ops','SadServers','https://sadservers.com/',"SSH into deliberately broken Linux servers and fix real DNS, firewall, database and service failures against the clock.",['Troubleshooting','Linux','Timed']],
+  ['solve','fix','SadServers','https://sadservers.com/',"SSH into deliberately broken Linux servers and fix real DNS, firewall, database and service failures against the clock.",['Troubleshooting','Linux','Timed']],
   ['play','ops','OverTheWire: Bandit','https://overthewire.org/wargames/bandit/',"An SSH wargame: find each level's password using file permissions, pipes, cron jobs and networking tools.",['SSH','Shell','Wargame']],
   ['play','ops','OverTheWire: Leviathan & Krypton','https://overthewire.org/wargames/',"Bandit's companion wargames: setuid binaries and privilege escalation (Leviathan), then classical and modern ciphers (Krypton).",['setuid','Ciphers','Wargame']],
   ['practice','ops','KillerCoda','https://killercoda.com/',"Short-lived browser sandboxes with Kubernetes clusters, Docker containers and Linux nodes to troubleshoot live.",['Kubernetes','Docker','Sandbox']],
@@ -498,6 +521,37 @@ const P = [
   ['relax','quick','Universal Paperclips','https://www.decisionproblem.com/paperclips/',"You are an AI that makes paperclips. It gets out of hand.",['Idle','AI','Story']],
   ['relax','quick','2048','https://play2048.co/',"Slide the tiles and join equal numbers until you reach 2048.",['Puzzle','Numbers','Quick']],
   ['relax','quick','Lichess','https://lichess.org/',"Free chess with no ads: play people or the computer, and solve puzzles.",['Chess','Puzzles','No ads']],
+
+  // Solve real problems
+  ['solve','fix','KodeKloud Engineer','https://engineer.kodekloud.com/',"Join a pretend company as a system administrator or DevOps engineer and complete real tasks on real servers.",['DevOps','Linux','Role-play']],
+  ['solve','fix','K8s Games','https://k8sgames.com/',"Run a simulated Kubernetes cluster: deploy pods, handle incidents and use kubectl to get it healthy again.",['Kubernetes','kubectl','Incidents']],
+  ['solve','fix','flAWS','http://flaws.cloud/',"Find and exploit common AWS mistakes level by level, with hints, and learn how to prevent each one.",['AWS','S3','Security']],
+  ['solve','fix','OpenTelemetry Demo','https://github.com/open-telemetry/opentelemetry-demo',"A whole shop made of microservices to run with Docker. Switch on its built-in failures, then find the cause from traces, metrics and logs.",['Observability','Microservices','Docker']],
+  ['solve','fix','Wheel of Misfortune','https://github.com/dastergon/wheel-of-misfortune',"A role-playing game for practising incident response with friends or teammates.",['SRE','Incidents','Team']],
+  ['solve','make','Gossip Glomers','https://fly.io/dist-sys/',"Fly.io's distributed systems challenges: build broadcast, counters and a Kafka-style log that survive network failures.",['Distributed','Any language','Kafka-style log']],
+  ['solve','make','Protohackers','https://protohackers.com/',"Write network servers from a protocol spec, and have them tested over the internet by a checker.",['TCP','Servers','Any language']],
+  ['solve','make','CodeCrafters','https://codecrafters.io/',"Rebuild Redis, Git, SQLite and more from scratch, stage by stage, with tests on every push. Mostly paid.",['Redis','Git','SQLite']],
+  ['solve','make','Hackattic','https://hackattic.com/',"Hard, practical challenges with Git, Docker, Redis, Postgres and more, instead of binary trees.",['Docker','Postgres','Hard']],
+  ['solve','make','Cloud Resume Challenge','https://cloudresumechallenge.dev/',"Build and deploy a real cloud project with a front end, an API, a database, infrastructure as code and CI/CD.",['Cloud','CI/CD','Portfolio']],
+  ['solve','make','Kubernetes The Hard Way','https://github.com/kelseyhightower/kubernetes-the-hard-way',"Set up a Kubernetes cluster by hand, with no scripts, to learn what every part does.",['Kubernetes','TLS','etcd']],
+  ['solve','make','One Billion Row Challenge','https://github.com/gunnarmorling/1brc',"How fast can Java aggregate a billion rows of text? The contest is over, but the problem and the winning solutions are all there.",['Java','Performance','JVM']],
+  ['solve','make','Advent of Code','https://adventofcode.com/',"A new programming puzzle each day in December, with every past year open all the time.",['Puzzles','Any language','Yearly']],
+  ['solve','make','Cryptopals','https://cryptopals.com/',"Break real-world cryptography step by step by writing the attacks yourself.",['Crypto','Attacks','Any language']],
+  ['solve','find','Good First Issue','https://goodfirstissue.dev/',"A hand-picked list of easy issues from popular projects, filtered by language.",['Beginner','By language','GitHub']],
+  ['solve','find','Up For Grabs','https://up-for-grabs.net/',"Projects that set aside tasks for new contributors, searchable by tag.",['Beginner','Curated','Tags']],
+  ['solve','find','CLOTributor','https://clotributor.dev/',"Issues looking for help across cloud native projects such as Kubernetes and Prometheus.",['Cloud native','Kubernetes','Filters']],
+  ['solve','find','CodeTriage','https://www.codetriage.com/',"Choose projects you like and get an open issue from them in your inbox to help with.",['Email','Triage','Habit']],
+  ['solve','find','First Contributions','https://github.com/firstcontributions/first-contributions',"Practise the whole fork, branch and pull request flow in a repo made for first-timers.",['Git','Pull request','Start here']],
+  ['solve','find','First Timers Only','https://www.firsttimersonly.com/',"Friendly advice and links for making your very first open-source contribution.",['Guide','Beginner','Links']],
+  ['solve','find','24 Pull Requests','https://24pullrequests.com/',"A yearly December effort to give back to open source with small contributions.",['December','Community','GitHub']],
+  ['solve','find','Google Summer of Code','https://summerofcode.withgoogle.com/',"Paid, mentored projects with open-source organisations, for students and newcomers to open source.",['Paid','Mentors','Yearly']],
+  ['solve','find','Outreachy','https://www.outreachy.org/',"Paid, remote open-source internships that support diversity in tech.",['Paid','Remote','Internship']],
+  ['solve','repo','Floci issues','https://github.com/floci-io/floci/issues',"Small, clearly described bugs and missing features in the local cloud emulator from the Simulators section.",['AWS','Emulator','Bugs']],
+  ['solve','repo','Django easy pickings','https://code.djangoproject.com/query?status=!closed&easy=1',"Django tracks its tickets on its own site. These are the open ones marked as easy.",['Python','Django','Beginner']],
+  ['solve','repo','Apache Kafka newbie issues','https://issues.apache.org/jira/issues/?jql=project%20%3D%20KAFKA%20AND%20labels%20%3D%20newbie%20AND%20status%20%3D%20Open',"Kafka uses Jira instead of GitHub issues. These are the open ones labelled for newcomers.",['Java','Kafka','Jira']],
+  ['learn','dist','Post-mortems','https://github.com/danluu/post-mortems',"A big collection of real outage reports: what broke, why, and how it was fixed.",['Outages','SRE','Reading']],
+  ['practice','sql','DataLemur','https://datalemur.com/',"SQL and data science interview questions from real companies, solved in the browser.",['SQL','Interviews','Exercises']],
+  ['practice','fe','Frontend Mentor','https://www.frontendmentor.io/',"Build real pages from professional designs and get feedback on your code.",['HTML / CSS','Projects','Feedback']],
 ];
 const PATH = [['py','Master the language'],['java','Add a second language'],['docker','Work on a server'],['sql','Store data well'],['rest','Design the API'],['fast','Build it in Python'],['sys','Scale it out'],['kafka','Stream it'],['ai','Add AI on top'],['prep','Land the job']];
 const CATS = [['all','All'],['backend','Backend'],['data','Data'],['infra','Infra & scale'],['ai','AI'],['career','Career']];
@@ -532,6 +586,21 @@ $('#steps').innerHTML = PATH.map(([id,why],i) => { const x = C.find(c => c.id ==
   return `<a class="step" href="${x.url}" style="--c:${x.c}" ${x.ext ? 'target="_blank" rel="noopener"' : ''}><small>STEP ${i+1}</small><b>${x.title}</b><span>${why}</span></a>`; }).join('');
 
 const host = u => { const x = new URL(u), p = x.pathname.replace(/\/$/, ''); return x.host.replace(/^www\./, '') + (p.length < 26 ? p : ''); };
+// Live open-source issues, read from GitHub's public search in the visitor's browser (no token, about 10 searches a minute).
+const REPOS = {
+  'Python': 'apache/airflow scikit-learn/scikit-learn sqlalchemy/sqlalchemy pandas-dev/pandas streamlit/streamlit python-poetry/poetry jupyterlab/jupyterlab wagtail/wagtail zulip/zulip',
+  'Java': 'keycloak/keycloak apache/dubbo quarkusio/quarkus spring-projects/spring-ai spring-projects/spring-boot opensearch-project/OpenSearch testcontainers/testcontainers-java JabRef/jabref jenkinsci/jenkins',
+  'AI': 'mlflow/mlflow run-llama/llama_index langchain-ai/langchain langchain-ai/langgraph vllm-project/vllm qdrant/qdrant chroma-core/chroma ollama/ollama huggingface/transformers ray-project/ray',
+  'DevOps': 'kubernetes/minikube prometheus/prometheus grafana/grafana helm/helm argoproj/argo-cd cilium/cilium open-telemetry/opentelemetry-demo open-telemetry/opentelemetry-collector-contrib',
+  'Databases & Kafka': 'ClickHouse/ClickHouse tursodatabase/turso trinodb/trino apache/datafusion apache/iceberg kafbat/kafka-ui strimzi/strimzi-kafka-operator cockroachdb/cockroach valkey-io/valkey pola-rs/polars',
+  'Web & APIs': 'mdn/content microsoft/vscode excalidraw/excalidraw freeCodeCamp/freeCodeCamp OpenAPITools/openapi-generator swagger-api/swagger-ui hoppscotch/hoppscotch usebruno/bruno appwrite/appwrite',
+  'Hardware': 'logisim-evolution/logisim-evolution CircuitVerse/CircuitVerse adafruit/circuitpython micropython/micropython arduino/arduino-cli arduino/arduino-ide esphome/esphome renode/renode',
+};
+const LIVE = `<div class="live" id="live">
+  <h4>Open issues you can pick up now</h4>
+  <p>Live from GitHub: open issues the maintainers marked “good first issue” or “help wanted”, with nobody assigned and no pull request linked. Read the project's contributing guide, comment that you would like to take it, then fork and send a pull request.</p>
+  <div class="fs" role="group" aria-label="Choose an area">${Object.keys(REPOS).map(k => `<button class="filter lf" data-g="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
+  <div id="liveout" aria-live="polite"></div></div>`;
 const resCard = ([,k,name,url,p,tags]) => { const [cat,ic,c] = PC[k]; return `
   <a class="card" data-cat="${k}" href="${url}" style="--c:${c}" target="_blank" rel="noopener noreferrer">
     <div class="head"><div class="glyph">${I[ic]}</div><div class="name"><small>${cat}</small><h3>${name}</h3></div></div>
@@ -545,15 +614,57 @@ $('#ressecs').innerHTML = SEC.map(([id,l,intro]) => {
   items.sort((a,b) => subj.indexOf(a[1]) - subj.indexOf(b[1]));
   return `<section class="ressec" id="res-${id}" aria-labelledby="h-${id}">
     <h3 class="sec" id="h-${id}">${l}</h3><p>${intro}</p>
+    ${id === 'solve' ? LIVE : ''}
     <div class="fs" role="group" aria-label="Filter ${l.toLowerCase()}">${[['all','All',items.length], ...subj.map(k => [k,PC[k][0],items.filter(x => x[1]===k).length])]
       .map(([k,t,n]) => `<button class="filter${k==='all'?' on':''}" data-k="${k}">${t}<i>${n}</i></button>`).join('')}</div>
     <div class="grid">${items.map(resCard).join('')}</div></section>`; }).join('');
 $('#ressecs').addEventListener('click', e => {
-  const b = e.target.closest('.filter'); if (!b) return;
+  const b = e.target.closest('.filter:not(.lf)'); if (!b) return;
   const sec = b.closest('.ressec');
-  sec.querySelectorAll('.filter').forEach(f => f.classList.toggle('on', f === b));
+  sec.querySelectorAll('.filter:not(.lf)').forEach(f => f.classList.toggle('on', f === b));
   sec.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.k !== 'all' && c.dataset.cat !== b.dataset.k));
 });
+
+const live = { group: '', repo: '', n: 8, items: [], cache: {} };
+const html = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const ago = d => { const n = Math.floor((Date.now() - new Date(d)) / 864e5); return n < 1 ? 'today' : n < 2 ? 'yesterday' : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`; };
+const issueQuery = g => `is:issue is:open no:assignee -linked:pr archived:false label:"good first issue","help wanted" updated:>${new Date(Date.now() - 365*864e5).toISOString().slice(0,10)} ` + REPOS[g].split(' ').map(x => 'repo:' + x).join(' ');
+function showIssues() {
+  const by = {}; live.items.forEach(x => (by[x.repo] ??= []).push(x));
+  const names = Object.keys(by).sort((a, b) => a.localeCompare(b));
+  let list = live.repo ? by[live.repo] || [] : [];
+  // With no project chosen, take turns between projects so one busy repo does not fill the list.
+  if (!live.repo) for (let i = 0; list.length < live.items.length; i++) for (const k of Object.keys(by)) if (by[k][i]) list.push(by[k][i]);
+  $('#liveout').innerHTML = !live.items.length ? '<p class="msg">No open issues match right now. Try another area.</p>' : `
+    <label>Project<select id="liverepo"><option value="">All projects (${live.items.length})</option>${names.map(k => `<option value="${html(k)}"${k === live.repo ? ' selected' : ''}>${html(k)} (${by[k].length})</option>`).join('')}</select></label>
+    <ul class="issues">${list.slice(0, live.n).map(x => `<li><a href="${html(x.url)}" target="_blank" rel="noopener noreferrer"><b>${html(x.title)}</b><small>${html(x.repo)} · ${html(x.label)} · ${x.comments} comment${x.comments === 1 ? '' : 's'} · updated ${ago(x.at)} ↗</small></a></li>`).join('')}</ul>
+    ${list.length > live.n ? `<button class="filter lf more" data-more>Show more (${list.length - live.n} left)</button>` : ''}`;
+}
+async function loadIssues(g) {
+  live.group = g; live.repo = ''; live.n = 8;
+  document.querySelectorAll('#live [data-g]').forEach(b => { b.classList.toggle('on', b.dataset.g === g); b.setAttribute('aria-pressed', b.dataset.g === g); });
+  if (live.cache[g]) { live.items = live.cache[g]; return showIssues(); }
+  $('#liveout').innerHTML = '<p class="msg">Loading issues from GitHub…</p>';
+  try {
+    const res = await fetch('https://api.github.com/search/issues?per_page=100&sort=updated&q=' + encodeURIComponent(issueQuery(g)), { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(res.status);
+    const items = (await res.json()).items.filter(x => x.html_url.startsWith('https://github.com/')).map(x => ({
+      title: x.title, url: x.html_url, repo: x.repository_url.split('/').slice(-2).join('/'), comments: x.comments, at: x.updated_at,
+      label: x.labels.some(l => /good first issue/i.test(l.name)) ? 'good first issue' : 'help wanted' }));
+    live.cache[g] = items; if (live.group === g) { live.items = items; showIssues(); }
+  } catch (err) {
+    if (live.group !== g) return;
+    const busy = /^(403|429)$/.test(err.message);
+    $('#liveout').innerHTML = `<p class="msg">${busy ? 'GitHub allows only a few searches a minute. Wait a minute and choose the area again,' : 'Could not reach GitHub. Check your connection,'} or <a href="https://github.com/issues?q=${encodeURIComponent(issueQuery(g))}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">open this search on GitHub ↗</a>.</p>`;
+  }
+}
+$('#live').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.g) loadIssues(b.dataset.g); else if ('more' in b.dataset) { const at = live.n; live.n += 12; showIssues(); document.querySelectorAll('.issues a')[at]?.focus(); }
+});
+$('#live').addEventListener('change', e => { if (e.target.id === 'liverepo') { live.repo = e.target.value; live.n = 8; showIssues(); $('#liverepo').focus(); } });
+// Load the first area only when the list is about to be seen.
+new IntersectionObserver((en, ob) => { if (en.some(x => x.isIntersecting)) { ob.disconnect(); if (!live.group) loadIssues('Python'); } }, { rootMargin: '200px' }).observe($('#live'));
 
 // ---------- Live search: courses, every lesson in them, resources and games ----------
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
