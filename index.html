@@ -39,6 +39,10 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
 .logo{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
 .logo i{width:9px;height:9px;border-radius:2px}
 .icon-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;width:36px;height:34px}
+.notes-btn{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 12px;margin-right:8px;border-radius:8px;border:1px solid var(--line);background:var(--acc-bg);color:var(--acc);font:600 13.5px Inter,sans-serif;white-space:nowrap}
+.notes-btn:hover{border-color:var(--acc)}
+.notes-btn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (max-width:640px){.notes-btn{padding:0 9px;font-size:12.5px}}
 
 .search{position:relative;flex:1;max-width:560px;margin:0 18px}
 .search input{width:100%;height:38px;padding:0 64px 0 38px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:15px Inter,sans-serif}
@@ -185,6 +189,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
       <kbd>/</kbd>
       <div class="pop" id="pop" role="listbox" aria-label="Search results" hidden></div>
     </div>
+    <a class="notes-btn" href="https://claude.ai/artifact/SGvSDpD84LvJMK9rQ6w11r" target="_blank" rel="noopener noreferrer" title="Code notes: code with highlighting, Markdown preview and Python notebooks (opens in Claude)">Code notes ↗</a>
     <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
   </div>
 </header>
@@ -703,7 +708,8 @@ new IntersectionObserver((en, ob) => { if (en.some(x => x.isIntersecting)) { ob.
 // ---------- Left navigation: follows the scroll position, opens the current section's groups ----------
 const side = $('#side');
 const navSec = (id, label, n, sub = '') => `<div class="sec" data-sec="${id}"><a href="#${id}">${label}${n ? `<i>${n}</i>` : ''}</a>${sub && `<div class="sub">${sub}</div>`}</div>`;
-side.innerHTML = '<div class="lbl">Courses</div>'
+side.innerHTML = '<div class="lbl">Tools</div><a href="https://claude.ai/artifact/SGvSDpD84LvJMK9rQ6w11r" target="_blank" rel="noopener noreferrer">Code notes<i>↗</i></a>'
+  + '<div class="lbl">Courses</div>'
   + navSec('courses', 'All courses', C.length, C.map(x => `<a href="${x.url}">${x.title}</a>`).join(''))
   + navSec('path', 'Suggested path', PATH.length)
   + '<div class="lbl">Useful resources</div>'
@@ -773,6 +779,7 @@ const entry = (type, title, sub, extra, url, icon, c, ext, boost) => ({ type, ti
 const INDEX = [
   ...C.map(x => entry('Course', x.title, x.p, [x.brand, ...x.tags, x.extra].join(' '), x.url, I[x.id], x.c, false, 30)),
   ...P.map(([m,k,name,url,p,tags]) => entry(secName[m], name, p, [PC[k][0], secName[m], ...tags].join(' '), url, I[PC[k][1]], PC[k][2], true, 8)),
+  entry('Tool', 'Code notes', 'Notes with code highlighting, Markdown preview and Python notebooks', 'notes notebook jupyter ipynb markdown editor notepad python', 'https://claude.ai/artifact/SGvSDpD84LvJMK9rQ6w11r', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="m10 12-2 2 2 2M14 12l2 2-2 2"/></svg>', '#2dd4bf', true, 20),
 ];
 // Lessons come straight from each course's own js/course.js (same list the course uses), so new lessons appear here by themselves.
 let lessonsState = 0;
